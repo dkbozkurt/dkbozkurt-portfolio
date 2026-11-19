@@ -130,7 +130,7 @@ export const links = [
 
 export const experiencesData = [
     {
-        title: "Senior Software Engineer, Performance Marketing",
+        title: "Senior Software Engineer, Performance Marketing & AI",
         company: "Goodgame Studios (Stillfront Group)",
         location: "Hamburg, Germany",
         description: [
@@ -626,6 +626,13 @@ export const activitiesData = [
 ] as const;
 
 export const certificatesData = [
+    // {
+    //     title: "Google Ads Certifications",
+    //     company: "Google",
+    //     date: "Nov. 2026",
+    //     tags: [],
+    //     imageUrl: 
+    // },
     {
         title: "Three.js Journey",
         company: "Bruno Simon",
