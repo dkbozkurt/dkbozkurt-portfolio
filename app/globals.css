@@ -2,16 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-    --line-color: #e5e7eb;
-}
-
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
-}
-
 .borderBlack {
   @apply border border-black/10;
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll-in animations.
+ * Driven by the scroll position itself (`animation-timeline: view()`), so they
+ * run on the compositor with no JavaScript, observers or hydration involved.
+ * Content is visible by default: where scroll timelines aren't supported, or
+ * the visitor prefers reduced motion, it is simply there.
+ *
+ * These animate `translate`/`scale`, not `transform`, so Tailwind's hover
+ * transforms on the same element keep working.
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* Lengths, not percentages: a card can be taller than the screen. Items
+         in a row can set --reveal-index to follow one another. */
+      animation-range: entry calc(var(--reveal-index, 0) * 0.75rem) entry calc(9rem + var(--reveal-index, 0) * 0.75rem);
+    }
+
+    .reveal-scale {
+      animation: reveal-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 133%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 2.5rem; }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0.6; scale: 0.7; }
 }
 
 /* ---------------------------------------------------------------------------
