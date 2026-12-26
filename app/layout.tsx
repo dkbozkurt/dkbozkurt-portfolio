@@ -5,14 +5,12 @@ import ActiveSectionContextProvider from '@/context/active-section-context'
 import { Toaster } from 'react-hot-toast'
 import Footer from '@/components/footer'
 import ThemeSwitch from '@/components/themeSwitch'
-import ThemeContextProvider from '@/context/theme-context'
 import MotionProvider from '@/components/motion-provider'
 
 const inter = Inter({ subsets: ['latin'] })
 
-// Runs before first paint. ThemeContextProvider only applies the saved theme
-// in an effect, i.e. after the JS bundle has hydrated, so dark-mode visitors
-// used to see the whole page flash light on every load.
+// Runs before first paint, so dark-mode visitors never see the page flash
+// light. From then on components/themeSwitch.tsx owns the `dark` class.
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`
 
 export const metadata = {
@@ -39,7 +37,6 @@ export default function RootLayout({
                 <div className="bg-[#adbaff] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#946263]"></div>
                 <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#946263]"></div>
 
-                <ThemeContextProvider>
                     <ActiveSectionContextProvider>
                         <MotionProvider>
                             <Header />
@@ -49,7 +46,6 @@ export default function RootLayout({
                             <ThemeSwitch />
                         </MotionProvider>
                     </ActiveSectionContextProvider>
-                </ThemeContextProvider>
 
             </body>
         </html>
