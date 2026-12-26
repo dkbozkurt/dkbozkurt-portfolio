@@ -81,52 +81,6 @@ import rabbitmqIcon from "@/public/skillIcons/rabbitmq.svg";
 import afterEffectsIcon from "@/public/skillIcons/afterEffects.svg";
 
 
-export const links = [
-    {
-        name: "Home",
-        hash: "#home",
-    },
-    {
-        name: "About",
-        hash: "#about",
-    },
-    {
-        name: "Experience",
-        hash: "#experience",
-    },
-    {
-        name: "Education",
-        hash: "#education",
-    },
-    {
-        name: "Skills",
-        hash: "#skills",
-    },
-    {
-        name: "Languages",
-        hash: "#languages",
-    },
-    {
-        name: "PlayableAds",
-        hash: "#playableAds",
-    },
-    {
-        name: "Projects",
-        hash: "#projects",
-    },
-    {
-        name: "Activities",
-        hash: "#activities",
-    },
-    {
-        name: "Certificates",
-        hash: "#certificates",
-    },
-    {
-        name: "Contact",
-        hash: "#contact",
-    }
-] as const;
 
 export const experiencesData = [
     {

@@ -1,3 +1,3 @@
-import { links } from "./data";
+import type { links } from "./links";
 
-export type SectionName= (typeof links)[number]["name"];
+export type SectionName = (typeof links)[number]["name"];

@@ -27,13 +27,13 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en"
-            className="!scroll-smooth"
+            className="!scroll-smooth motion-reduce:!scroll-auto"
             // The theme script adds `dark` to this element before React hydrates.
             suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
-            <body className={`${inter.className} bg-slate-50 text-gray-950 relative pt-28 sm:pt-36
+            <body className={`${inter.className} bg-slate-50 text-gray-950 relative pt-20 sm:pt-36
         dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
             >
                 <div className="bg-[#adbaff] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#946263]"></div>

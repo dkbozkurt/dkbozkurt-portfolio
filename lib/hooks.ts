@@ -1,7 +1,6 @@
-import { useActiveSectionContext } from "@/context/active-section-context";
-import { useEffect } from "react";
-import { useInView } from "react-intersection-observer";
-import { SectionName } from "./types";
+import { useActiveSectionActions } from "@/context/active-section-context";
+import { useEffect, useRef } from "react";
+import type { SectionName } from "./types";
 
 /**
  * Scroll-spy for the header nav.
@@ -22,26 +21,26 @@ import { SectionName } from "./types";
 // Order: top / right / bottom / left.
 const SPY_LINE_ROOT_MARGIN = "-35% 0px -65% 0px";
 
-// Ignore observer updates for a moment after a nav click, so the sections we
-// smooth-scroll *past* don't steal the highlight from the one we're heading
-// to. Released early by the `scrollend` listener in the context provider.
-const CLICK_LOCK_MS = 1000;
-
 export function useSectionInView(sectionName: SectionName) {
-    const { ref, inView } = useInView({
-        // A zero-height root can never be "x% visible", so this stays 0.
-        threshold: 0,
-        rootMargin: SPY_LINE_ROOT_MARGIN,
-    });
-    const { setActiveSection, timeOfLastClick } = useActiveSectionContext();
+    const ref = useRef<HTMLElement>(null);
+    const { reportSectionInView } = useActiveSectionActions();
 
+    // Reports straight to the provider rather than through component state, so
+    // crossing the line never re-renders the section itself.
     useEffect(() => {
-        if (inView && Date.now() - timeOfLastClick > CLICK_LOCK_MS) {
-            setActiveSection(sectionName);
-        }
-    }, [inView, setActiveSection, timeOfLastClick, sectionName]);
+        const section = ref.current;
+        if (!section || typeof IntersectionObserver === "undefined") return;
 
-    return {
-        ref,
-    };
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[entries.length - 1].isIntersecting) reportSectionInView(sectionName);
+            },
+            // A zero-height root can never be "x% visible", so this stays 0.
+            { threshold: 0, rootMargin: SPY_LINE_ROOT_MARGIN },
+        );
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, [sectionName, reportSectionInView]);
+
+    return { ref };
 }
