@@ -1,10 +1,7 @@
-"use client";
-
-import { useRef, useState } from "react";
-import { certificatesData} from "@/lib/data";
-import Image from 'next/image'
-import { m, useScroll, useTransform } from "framer-motion"
-import { Skeleton } from "./skeleton";
+import React from "react";
+import type { certificatesData } from "@/lib/data";
+import StaticImage from './static-image';
+import TagList from "./tag-list";
 
 type CertificateProps = (typeof certificatesData)[number];
 
@@ -14,91 +11,36 @@ export default function Certificate({
     date,
     tags,
     imageUrl,
-}: CertificateProps)
-{
-    const ref = useRef<HTMLDivElement>(null);
-    const {scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["0 1", "1.33 1"]
-    });
-    const scaleProgress= useTransform(scrollYProgress, [0,1], [0.7,1]);
-    const opacityProgress= useTransform(scrollYProgress, [0,1], [0.6,1]);
-    const [isImageLoaded, setImageLoaded] = useState(false);
-
+}: CertificateProps) {
     return (
-    <m.div
-    ref={ref}
-    style={{
-        scale: scaleProgress,
-        opacity: opacityProgress,
-    }}
-    className="mb-3 h-50 group sm:mb-8 last:mb-6"
-    >
-        <section 
-        className="bg-gray-100 max-w-[42rem] border border-black/5 overflow-hidden sm:pr-8 relative sm:h-[20rem] hover:bg-gray-200 transition sm:group-even:pl-8 rounded-lg dark:bg-white/10 dark:hover:bg-white/20 dark:text-white"
-        >
-            <div
-            className="px-5 pt-4 pb-7 sm:pl-10 sm:pr-2 sm:pt-4 sm:max-w-[58%] flex flex-col h-full sm:group-even:ml-[18rem]"
-            >
-                <h3
-                className = "text-2xl font-semibold"
-                >
-                    {title}
-                </h3>
-    
-                <p
-                className="mt-0 text-gray-500"
-                >
-                    {date}
-                </p>
+        <div className="reveal-scale group mb-3 last:mb-6 sm:mb-8">
+            <article className="relative overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition-colors hover:bg-gray-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+                <div className="flex flex-col px-5 pb-6 pt-4 sm:min-h-[20rem] sm:w-[58%] sm:pl-10 sm:pr-2 sm:group-even:ml-[42%] sm:group-even:pl-8 sm:group-even:pr-6">
+                    <h3 className="text-xl font-semibold sm:text-2xl">
+                        {title}
+                    </h3>
+                    <p className="text-gray-500 dark:text-white/60">
+                        {date}
+                    </p>
+                    <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
+                        {company}
+                    </p>
+                    <TagList tags={tags} />
+                </div>
 
-                <p
-                className="mt-2 leading-relaxed text-gray-700 dark:text-white/70"
-                >
-                    {company}
-                </p>
-                <ul
-                className="flex flex-wrap gap-2 mt-4 sm:mt-auto dark:text-white/70"
-                >
-                    {tags.map((tag, index) => (
-                        <li 
-                        className ="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase    tracking-wider  text-white rounded-full"
-                        key={index}>{tag}</li>
-                    ))}
-                </ul>
-            </div>
-                    
-            {/* The wrapper owns the position so the placeholder can sit
-                exactly where the certificate will land, while the hover
-                transforms stay on the image itself. */}
-            <div
-            className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] 
-            group-even:right-[initial] 
-            group-even:-left-40 "
-            >
-                {!isImageLoaded && (
-                    <Skeleton className="absolute inset-0 rounded-t-lg" />
-                )}
-                <Image
-                src={imageUrl}
-                alt={`${title} certificate`}
-                quality={85}
-                sizes="452px"
-                onLoad={() => setImageLoaded(true)}
-                className={`w-full h-auto rounded-t-lg shadow-2xl transition 
-                        
-                group-hover:scale-[1.04] 
-                group-hover:-translate-x-3 
-                group-hover:translate-y-3
-                group-hover:-rotate-2
-
-                group-even:group-hover:translate-x-3
-                group-even:group-hover:translate-y-3
-                group-even:group-hover:rotate-2 
-                ${isImageLoaded ? "opacity-100" : "opacity-0"}`}
+                {/* Hidden on phones, where `loading="lazy"` also means it is
+                    never downloaded. */}
+                <StaticImage
+                    src={imageUrl}
+                    alt={`${title} certificate`}
+                    quality={85}
+                    sizes="452px"
+                    className="absolute -right-40 top-8 hidden h-auto w-[28.25rem] rounded-t-lg bg-gray-200 shadow-2xl transition-transform sm:block
+                    group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:-rotate-2 group-hover:scale-[1.04]
+                    group-even:-left-40 group-even:right-auto
+                    group-even:group-hover:translate-x-3 group-even:group-hover:rotate-2"
                 />
-            </div>
-        </section>
-    </m.div>
+            </article>
+        </div>
     );
 }

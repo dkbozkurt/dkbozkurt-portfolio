@@ -1,35 +1,23 @@
-"use client"
-
 import React from 'react'
 import { languageData } from '@/lib/data'
-import { useSectionInView } from '@/lib/hooks';
 import SectionHeading from './section-heading';
+import SpySection from './spy-section';
 import Language from './language';
 
 export default function Languages() {
-
-    const {ref} = useSectionInView("Languages");
-    
     return (
-    <section
-    ref = {ref}
-    className="scroll-mt-28 mb-28 animate-slide-in-left motion-reduce:animate-none"
-    id="languages"
-    >
-        <SectionHeading>
-            Languages
-        </SectionHeading>
-        
-        <div className = "flex flex-wrap justify-center w-[24rem] gap-2 text-lg text-gray-800 sm:w-[42rem]">
-            {
-                languageData.map((language, index) => (
-                    <React.Fragment key={index}>
-                        <Language {...language} />
-                    </React.Fragment>
-                ))
-            }
-        </div>
+        <SpySection
+            name="Languages"
+            id="languages"
+            className="mb-28 w-full max-w-[24rem] scroll-mt-14 sm:w-auto sm:max-w-none sm:scroll-mt-28"
+        >
+            <SectionHeading>Languages</SectionHeading>
 
-    </section>
+            <ul className="grid gap-2 text-lg text-gray-800 sm:grid-cols-2 sm:gap-8">
+                {languageData.map((language) => (
+                    <Language key={language.title} {...language} />
+                ))}
+            </ul>
+        </SpySection>
     );
 }

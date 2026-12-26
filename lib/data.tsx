@@ -1,6 +1,5 @@
-
 import React from "react";
-import Image from 'next/image';
+import Image from '@/components/static-image';
 
 import turkishFlagImg from "@/public/flagImages/turkishFlag.png";
 import englishFlagImg from "@/public/flagImages/englishFlag.png";

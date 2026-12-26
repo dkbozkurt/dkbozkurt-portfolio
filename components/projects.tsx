@@ -1,32 +1,22 @@
-"use client"
-
 import React from 'react'
 import SectionHeading from './section-heading'
+import SpySection from './spy-section';
 import { projectsData } from "@/lib/data";
 import Project from "./project";
-import { useSectionInView } from '@/lib/hooks';
 
 export default function Projects() {
-    const {ref} = useSectionInView("Projects");
-
-  return (
-    <section
-    ref ={ref}
-    className="scroll-mt-28 mb-28"
-    id="projects">
-        <SectionHeading>
-            Projects
-        </SectionHeading>
-        <div>
-            {
-                projectsData.map((project, index) => (
-                    <React.Fragment key={index}>
-                        <Project {...project} />
-                    </React.Fragment>
-                ))
-            }
-        </div>
-    </section>
-  )
+    return (
+        <SpySection
+            name="Projects"
+            id="projects"
+            className="mb-28 scroll-mt-14 sm:scroll-mt-28"
+        >
+            <SectionHeading>Projects</SectionHeading>
+            <div>
+                {projectsData.map((project) => (
+                    <Project key={project.title} {...project} />
+                ))}
+            </div>
+        </SpySection>
+    )
 }
-

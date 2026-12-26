@@ -1,101 +1,70 @@
-"use client";
-
-import React, { useState } from "react";
-import Image, { type ImageProps } from "next/image";
+import React from "react";
+import type { StaticImageData } from "next/image";
 import SectionHeading from "./section-heading";
+import SpySection from "./spy-section";
 import { skillsData, softSkillsData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
-import { m } from "framer-motion";
-import { Skeleton } from "./skeleton";
 
-// These are SVGs, so Next serves them untouched — a couple of them are over
-// 100 KB. Holding the 40x40 slot with a placeholder keeps the grid from
-// popping around while they trickle in.
-function SkillIcon({ src, name }: { src: ImageProps["src"]; name: string }) {
-    const [isLoaded, setLoaded] = useState(false);
+// Logos drawn in black or near-black. On the dark theme they get their lightness flipped
+// (hue kept), otherwise they disappear into the card.
+const DARK_LOGOS = new Set([".Net", "Express.js", "MySQL", "Unity", "ThreeJS"]);
 
+function SkillIcon({ src, name }: { src: StaticImageData; name: string }) {
     return (
-        <div className="relative flex items-center justify-center w-10 h-10">
-            {!isLoaded && <Skeleton className="absolute inset-0 rounded-md" />}
-            <Image
-                src={src}
-                alt={`${name} icon`}
-                width={40}
-                height={40}
-                sizes="40px"
-                onLoad={() => setLoaded(true)}
-                className={`object-contain transition-opacity duration-300 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-            />
-        </div>
+        // A plain <img>: these are 40px icons that Next's optimizer would pass
+        // through untouched, so next/image would only add ~40 components to
+        // hydrate. The fixed size keeps the grid still while they load.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src.src}
+            alt=""
+            width={40}
+            height={40}
+            loading="lazy"
+            decoding="async"
+            className={`h-10 w-10 object-contain ${DARK_LOGOS.has(name) ? "dark:[filter:invert(1)_hue-rotate(180deg)]" : ""}`}
+        />
     );
 }
 
-const fadeInAnimationVariants = {
-    initial: {
-        opacity: 0,
-        y: 100,
-    },
-    animate: (index: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-            delay: 0.05 * index,
-        },
-    }),
-};
-
 export default function Skills() {
-    const { ref } = useSectionInView("Skills");
-
     return (
-        <section
+        <SpySection
+            name="Skills"
             id="skills"
-            ref={ref}
-            className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
+            className="mb-28 max-w-[53rem] scroll-mt-14 text-center sm:mb-40 sm:scroll-mt-28"
         >
             <SectionHeading>Skills</SectionHeading>
 
-            <h1 className="mb-4 text-lg text-gray-800 dark:text-white/50">- Technical Skills -</h1>
+            <h3 className="mb-4 text-lg text-gray-800 dark:text-white/60">- Technical Skills -</h3>
 
             {/* Loop through each skill group */}
             {skillsData.map((skillGroup, groupIndex) => (
-                <div key={groupIndex} className="mb-8">
-                    <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-800">
-                        {skillGroup.map((skill, index) => (
-                            <m.li
-                                key={index}
-                                className="flex flex-col items-center justify-start w-24 gap-2 px-2 py-3 bg-white borderBlack rounded-xl dark:bg-white/10 dark:text-white/80"
-                                variants={fadeInAnimationVariants}
-                                initial="initial"
-                                whileInView="animate"
-                                viewport={{ once: true }}
-                                custom={index}
-                            >
+                <ul key={groupIndex} className="mb-4 flex flex-wrap justify-center gap-2 text-gray-800 sm:mb-6">
+                    {skillGroup.map((skill, index) => (
+                        <li
+                            key={skill.name}
+                            style={{ "--reveal-index": index } as React.CSSProperties}
+                            className="reveal flex w-24 flex-col items-center justify-start gap-2 rounded-xl bg-white px-2 py-3 borderBlack dark:bg-white/10 dark:text-white/80"
+                        >
                             <SkillIcon src={skill.icon} name={skill.name} />
-                                <span className="text-sm leading-tight text-center">{skill.name}</span>
-                            </m.li>
-                        ))}
-                    </ul>
-                </div>
+                            <span className="text-center text-sm leading-tight">{skill.name}</span>
+                        </li>
+                    ))}
+                </ul>
             ))}
 
-            <h1 className="mt-24 mb-4 text-lg text-gray-800 dark:text-white/50">- Soft Skills -</h1>
+            <h3 className="mb-4 mt-16 text-lg text-gray-800 dark:text-white/60">- Soft Skills -</h3>
 
-            <ul className="flex flex-wrap justify-center gap-1 text-lg text-gray-800">
-                {softSkillsData.map((skill, index) => (
-                    <m.li
-                        key={index}
-                        className="px-5 py-3 bg-white borderBlack rounded-xl dark:bg-white/10 dark:text-white/80"
-                        variants={fadeInAnimationVariants}
-                        initial="initial"
-                        whileInView="animate"
-                        viewport={{ once: true }}
-                        custom={index}
+            <ul className="flex flex-wrap justify-center gap-2 text-gray-800 sm:text-lg">
+                {softSkillsData.map((skill) => (
+                    <li
+                        key={skill}
+                        className="reveal rounded-xl bg-white px-4 py-2 borderBlack sm:px-5 sm:py-3 dark:bg-white/10 dark:text-white/80"
                     >
                         {skill}
-                    </m.li>
+                    </li>
                 ))}
             </ul>
-        </section>
+        </SpySection>
     );
 }

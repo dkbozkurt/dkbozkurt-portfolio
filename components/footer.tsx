@@ -10,7 +10,7 @@ export default function Footer() {
     // are the footer's measured height per breakpoint, so the page doesn't
     // change length when it renders.
     <footer
-    className='px-4 mb-10 text-center text-gray-500 [content-visibility:auto] [contain-intrinsic-size:auto_4.75rem] sm:[contain-intrinsic-size:auto_3.75rem] lg:[contain-intrinsic-size:auto_2.75rem]'
+    className='px-4 mb-24 text-center text-gray-500 sm:mb-10 dark:text-gray-400 [content-visibility:auto] [contain-intrinsic-size:auto_4.75rem] sm:[contain-intrinsic-size:auto_3.75rem] lg:[contain-intrinsic-size:auto_2.75rem]'
     >
         <small
         className="block mb-2 text-s"
@@ -20,7 +20,7 @@ export default function Footer() {
         <p
         className="text-xs"
         >
-            <span className="font-semibold">About this website:</span> built with React & Next.js (App Router & Server Actions), TypeScript, Tailwind CSS, Framer Motion, React Email & Resend, Vercel hosting.
+            <span className="font-semibold">About this website:</span> built with React & Next.js (App Router), TypeScript, Tailwind CSS, React Email & Resend, Vercel hosting.
         </p>
     </footer>
   )

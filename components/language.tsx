@@ -1,8 +1,6 @@
-"use client"
-
-import { useRef } from "react";
-import { languageData } from "@/lib/data";
-import Image from 'next/image'
+import React from "react";
+import type { languageData } from "@/lib/data";
+import StaticImage from './static-image';
 
 type LanguageProps = typeof languageData[number];
 
@@ -11,49 +9,31 @@ export default function Language({
     level,
     icon,
     description,
-}: LanguageProps) 
-{
-    const ref = useRef<HTMLDivElement>(null);
-    
+}: LanguageProps) {
     return (
-        <div
-        ref={ref}
-        className="mx-[1rem] group sm:mb-8 last:mb-0"
-        >
-            <section 
-        className="bg-white border borderBlack overflow-hidden transition rounded-lg flex flex-col items-center w-[24rem] h-[5rem] 
-        sm:h-[12rem] sm:w-[12rem] dark:bg-white/10"
-        >
-            <Image 
-            src={icon} 
-            alt="Language Image"
-            quality={95}
-            // 3rem on mobile, 4rem from `sm`. Without it the 256px source is sent.
-            sizes="(min-width: 640px) 64px, 48px"
-            className="
-            transition rounded-s flex justify-center group-hover:scale-[1.2] shadow-2xl 
-            absolute m-5 w-[3rem] mr-[18rem]
-            sm:relative sm:w-[4rem] sm:rounded-xl sm:mt-8 sm:mb-4 sm:mr-5"
+        // Three columns on phones, so the name stays centred next to the flag.
+        <li className="reveal group grid h-20 grid-cols-[3rem_1fr_3rem] items-center gap-4 overflow-hidden rounded-lg bg-white px-5 borderBlack sm:flex sm:h-48 sm:w-48 sm:flex-col sm:justify-center sm:gap-3 sm:px-2 dark:bg-white/10">
+            <StaticImage
+                src={icon}
+                alt=""
+                quality={95}
+                sizes="64px"
+                className="w-12 rounded-md shadow-lg transition-transform group-hover:scale-110 sm:w-16 sm:rounded-xl"
             />
 
-            <div className="flex flex-col items-center pb-4 mt-3 sm:mt-auto">
-                <h3
-                className = "text-2xl font-bold dark:text-white/80"
-                >
+            <div className="text-center">
+                <h3 className="text-xl font-bold leading-tight sm:text-2xl dark:text-white/80">
                     {title}
                 </h3>
-                <p
-                className="text-gray-700 dark:text-white/50"
-                >
+                <p className="text-gray-700 dark:text-white/60">
                     {level}
                 </p>
-                <p
-                className="hidden mt-1 text-sm leading-relaxed text-gray-500 sm:flex"
-                >
-                    {description}
-                </p>
+                {description && (
+                    <p className="mt-1 hidden text-sm text-gray-500 sm:block dark:text-white/60">
+                        {description}
+                    </p>
+                )}
             </div>
-        </section>
-        </div>
+        </li>
     );
 }
