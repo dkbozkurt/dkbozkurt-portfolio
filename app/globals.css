@@ -15,6 +15,53 @@ html.dark {
 }
 
 /* ---------------------------------------------------------------------------
+ * Coloured glow behind the hero.
+ * Drawn as two gradients rather than two solid ellipses under a 160px
+ * `filter: blur()`: that filter had to be rasterised over a ~1400x900px area,
+ * one of the most expensive things a phone GPU can be asked to do on load. The
+ * stops follow the falloff the blur used to produce.
+ * ------------------------------------------------------------------------- */
+
+.hero-glow {
+  --glow-a: 173 186 255;
+  --glow-b: 219 215 251;
+  --glow-width: 35rem;
+  --glow-a-x: calc(100% - 26.6rem);
+  --glow-b-x: -10rem;
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -10;
+  height: 50rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(var(--glow-width) 35.5rem at var(--glow-b-x) 14.6rem,
+      rgb(var(--glow-b) / 0.86), rgb(var(--glow-b) / 0.8) 18%, rgb(var(--glow-b) / 0.62) 35%,
+      rgb(var(--glow-b) / 0.38) 53%, rgb(var(--glow-b) / 0.17) 70%, rgb(var(--glow-b) / 0.05) 87%, transparent),
+    radial-gradient(var(--glow-width) 35.5rem at var(--glow-a-x) 9.6rem,
+      rgb(var(--glow-a) / 0.86), rgb(var(--glow-a) / 0.8) 18%, rgb(var(--glow-a) / 0.62) 35%,
+      rgb(var(--glow-a) / 0.38) 53%, rgb(var(--glow-a) / 0.17) 70%, rgb(var(--glow-a) / 0.05) 87%, transparent);
+}
+
+.dark .hero-glow {
+  --glow-a: 148 98 99;
+  --glow-b: 148 98 99;
+}
+
+@media (min-width: 640px) {
+  .hero-glow { --glow-width: 54rem; --glow-a-x: calc(100% - 45.4rem); --glow-b-x: -0.6rem; }
+}
+@media (min-width: 1024px) {
+  .hero-glow { --glow-b-x: 6.4rem; }
+}
+@media (min-width: 1280px) {
+  .hero-glow { --glow-b-x: 19.4rem; }
+}
+@media (min-width: 1536px) {
+  .hero-glow { --glow-b-x: 29.4rem; }
+}
+
+/* ---------------------------------------------------------------------------
  * Scroll-in animations.
  * Driven by the scroll position itself (`animation-timeline: view()`), so they
  * run on the compositor with no JavaScript, observers or hydration involved.
